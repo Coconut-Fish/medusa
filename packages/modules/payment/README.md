@@ -61,6 +61,8 @@ Official providers in this repository:
 
 - [`@medusajs/payment-stripe`](../providers/payment-stripe) (Stripe)
 - [`@medusajs/payment-adyen`](../providers/payment-adyen) (Adyen)
+- [`@medusajs/payment-alipay`](../providers/payment-alipay) (Alipay)
+- [`@medusajs/payment-wechat-pay`](../providers/payment-wechat-pay) (WeChat Pay)
 
 ## Installation
 

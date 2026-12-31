@@ -1,0 +1,32 @@
+import { MedusaError } from "@medusajs/framework/utils"
+
+import { fromFen, toFen } from "../amounts"
+
+describe("WeChat Pay amounts", () => {
+  describe("toFen", () => {
+    it("converts major units to fen", () => {
+      expect(toFen(12.34)).toBe(1234)
+      expect(toFen(10)).toBe(1000)
+      expect(toFen(0.01)).toBe(1)
+      expect(toFen(0)).toBe(0)
+    })
+
+    it("accepts string and raw value inputs", () => {
+      expect(toFen("12.34")).toBe(1234)
+      expect(toFen({ value: "12.34" })).toBe(1234)
+    })
+
+    it("throws when the amount has more than two decimals", () => {
+      expect(() => toFen(0.001)).toThrow(MedusaError)
+      expect(() => toFen(12.345)).toThrow(MedusaError)
+    })
+  })
+
+  describe("fromFen", () => {
+    it("converts fen to major units", () => {
+      expect(fromFen(1234)).toBe(12.34)
+      expect(fromFen(1000)).toBe(10)
+      expect(fromFen(1)).toBe(0.01)
+    })
+  })
+})
