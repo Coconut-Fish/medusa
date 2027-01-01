@@ -1,0 +1,46 @@
+{
+  "alibaba1688": {
+    "domain": "1688 Products",
+    "sidebardescription": "Import products from your 1688 store",
+    "status": {
+      "notConfigured": "Not configured. Set appKey, appSecret and refreshToken in medusa-config.ts, then run the 1688-authorize script.",
+      "connectionFailed": "1688 connection failed",
+      "connected": "Connected to 1688",
+      "imported": "{{count}} imported",
+      "failed": "{{count}} failed",
+      "tracked": "{{count}} tracked",
+      "lastStockSync": "Last stock sync"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by title",
+      "status": "1688 status",
+      "allStatuses": "All statuses"
+    },
+    "table": {
+      "offer": "1688 offer",
+      "price": "Price",
+      "offerStatus": "1688 status",
+      "medusaProduct": "Medusa product",
+      "importedAt": "Imported",
+      "importError": "Import error",
+      "lastStockSync": "Stock synced",
+      "selectRow": "Select {{name}}",
+      "empty": "No offers found.",
+      "loading": "Loading offers..."
+    },
+    "actions": {
+      "import": "Import",
+      "importSelected": "Import selected",
+      "syncStock": "Sync stock",
+      "refresh": "Refresh"
+    },
+    "import": {
+      "running": "Importing {{count}} offer(s)...",
+      "result": "{{created}} created, {{updated}} updated, {{skipped}} skipped, {{failed}} failed",
+      "failedOffer": "Offer {{offerId}} failed",
+      "noPermissionCreate": "You need the alibaba_1688:create permission to import",
+      "noPermissionUpdate": "You need the alibaba_1688:update permission to sync stock",
+      "confirmSyncStock": "Sync stock for every imported offer from 1688? This updates inventory levels in the configured stock location."
+    }
+  }
+}

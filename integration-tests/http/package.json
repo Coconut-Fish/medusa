@@ -10,6 +10,7 @@
     "build": "yarn run -T tsc --allowJs --outDir ./dist"
   },
   "dependencies": {
+    "@medusajs/1688-plugin": "workspace:^",
     "@medusajs/api-key": "workspace:^",
     "@medusajs/auth": "workspace:*",
     "@medusajs/cache-inmemory": "workspace:*",

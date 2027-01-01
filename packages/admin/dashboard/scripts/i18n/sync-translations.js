@@ -8,6 +8,9 @@ const PACKAGES = {
   dashboard: path.join(__dirname, "../../src/i18n/translations"),
   "draft-order": path.join(pluginsDir, "draft-order/src/admin/i18n/json"),
   loyalty: path.join(pluginsDir, "loyalty/src/admin/i18n/json"),
+  // note: numeric-like keys sort first in JS objects, so this entry comes
+  // before "dashboard" in Object.entries order
+  "1688": path.join(pluginsDir, "1688/src/admin/i18n/json"),
 }
 const PLURAL_SUFFIX = /^(.+)_(zero|one|two|few|many|other)$/
 const IGNORED_KEYS = new Set(["$schema"])
