@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/util
 import type { Logger } from "@medusajs/framework/types"
 import { sync1688StockWorkflow } from "../workflows/stock-sync/workflows/sync-1688-stock"
 import { resolveStockLocationId } from "./stock-location"
+import { resolveConfig } from "./config"
 import type Alibaba1688ModuleService from "../modules/alibaba-1688/service"
 import type { Alibaba1688ProductInfo } from "../types/alibaba-1688/product"
 import type { Alibaba1688Client } from "./alibaba-1688/client"
@@ -26,7 +27,7 @@ export async function sync1688Stock(
   const logger = container.resolve<Logger>(ContainerRegistrationKeys.LOGGER)
   const service = container.resolve<Alibaba1688ModuleService>("alibaba_1688")
 
-  if (!service.resolveConfig().stockLocationId) {
+  if (!resolveConfig(service.pluginOptions).stockLocationId) {
     const resolved = await resolveStockLocationId(container)
     if (!resolved) {
       throw new MedusaError(
@@ -36,7 +37,7 @@ export async function sync1688Stock(
     }
   }
 
-  const client = service.getClient()
+  const client = service.client
   const accessToken = await service.getAccessToken()
 
   const mappings = offerIds?.length
@@ -89,7 +90,7 @@ async function syncOffer_(
 
   try {
     const stockLocationId =
-      service.resolveConfig().stockLocationId ??
+      resolveConfig(service.pluginOptions).stockLocationId ??
       (await resolveStockLocationId(container))
 
     if (!stockLocationId) {

@@ -6,6 +6,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import type { Logger } from "@medusajs/framework/types"
 import type { Admin1688StatusResponse } from "../../../../types/http"
 import type Alibaba1688ModuleService from "../../../../modules/alibaba-1688/service"
+import { resolveConfig } from "../../../../lib/config"
 
 /**
  * GET /admin/1688/status — the plugin's configuration, connection and import
@@ -19,15 +20,15 @@ export const GET = async (
   const service =
     req.scope.resolve<Alibaba1688ModuleService>("alibaba_1688")
 
-  const configured = service.isConfigured()
-  const config = service.resolveConfig()
+  const configured = service.isConfigured
+  const config = resolveConfig(service.pluginOptions)
 
   let connected = false
   let connectionError: string | null = null
 
   if (configured) {
     try {
-      const client = service.getClient()
+      const client = service.client
       const accessToken = await service.getAccessToken()
       await client.listProducts(
         { pageNo: 1, pageSize: 1 },
@@ -75,7 +76,7 @@ export const GET = async (
       stockLocationId: config.stockLocationId ?? null,
       maxImages: config.maxImages,
       skipUnchanged: config.skipUnchanged,
-      stockSyncEnabled: service.getPluginOptions().stockSync?.enabled ?? true,
+      stockSyncEnabled: service.pluginOptions.stockSync?.enabled ?? true,
     },
   })
 }

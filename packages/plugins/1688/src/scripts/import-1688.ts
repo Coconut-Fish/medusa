@@ -86,7 +86,7 @@ async function collectOfferIds_(
       .slice(1)
       .join("=") ?? "published"
 
-  const client = service.getClient()
+  const client = service.client
   const accessToken = await service.getAccessToken()
 
   const offerIds: string[] = []

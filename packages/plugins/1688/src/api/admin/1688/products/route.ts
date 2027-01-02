@@ -41,7 +41,7 @@ export const GET = async (
   const offset = Math.max(Number(query.offset ?? 0), 0)
   const pageNo = Math.floor(offset / limit) + 1
 
-  const client = service.getClient()
+  const client = service.client
   const accessToken = await service.getAccessToken()
 
   const response = await client.listProducts(

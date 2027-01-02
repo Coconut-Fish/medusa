@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import type { Logger } from "@medusajs/framework/types"
 import type Alibaba1688ModuleService from "../modules/alibaba-1688/service"
 import { sync1688Stock } from "../lib/stock-sync-driver"
+import { resolveConfig } from "../lib/config"
 
 export type StockSyncJobConfig = {
   name: string
@@ -23,18 +24,18 @@ export default async function sync1688StockJob(
   const logger = container.resolve<Logger>(ContainerRegistrationKeys.LOGGER)
   const service = container.resolve<Alibaba1688ModuleService>("alibaba_1688")
 
-  const options = service.getPluginOptions()
+  const options = service.pluginOptions
   const stockSyncEnabled = options.stockSync?.enabled ?? true
 
   if (!stockSyncEnabled) {
     return
   }
 
-  if (!service.isConfigured()) {
+  if (!service.isConfigured) {
     return
   }
 
-  if (!service.resolveConfig().stockLocationId) {
+  if (!resolveConfig(service.pluginOptions).stockLocationId) {
     return
   }
 

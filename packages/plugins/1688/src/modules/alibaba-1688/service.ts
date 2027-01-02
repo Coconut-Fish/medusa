@@ -1,10 +1,6 @@
 import { MedusaError, MedusaService } from "@medusajs/framework/utils"
 import Alibaba1688Product from "./models/alibaba-1688-product"
-import {
-  ALIBABA_1688_MODULE,
-  type Alibaba1688PluginOptions,
-  type Alibaba1688ResolvedConfig,
-} from "../../types"
+import { type Alibaba1688PluginOptions } from "../../types"
 import { Alibaba1688Client } from "../../lib/alibaba-1688/client"
 import { Alibaba1688TokenManager } from "../../lib/alibaba-1688/token"
 
@@ -36,7 +32,11 @@ export default class Alibaba1688ModuleService extends MedusaService({
     this.options_ = options
   }
 
-  getPluginOptions(): Alibaba1688PluginOptions {
+  /**
+   * The plugin options as registered in `medusa-config.ts`. Config resolution
+   * with defaults lives in `resolveConfig` (`src/lib/config.ts`).
+   */
+  get pluginOptions(): Alibaba1688PluginOptions {
     return this.options_
   }
 
@@ -74,34 +74,9 @@ export default class Alibaba1688ModuleService extends MedusaService({
   }
 
   /**
-   * The plugin options with defaults applied, as used by the workflows.
-   */
-  resolveConfig(
-    overrides: Partial<Alibaba1688ResolvedConfig> = {}
-  ): Alibaba1688ResolvedConfig {
-    const options = this.options_
-
-    return {
-      currencyCode: overrides.currencyCode ?? options.currencyCode ?? "cny",
-      importStatus:
-        overrides.importStatus ??
-        options.importStatus ??
-        ("draft" as Alibaba1688ResolvedConfig["importStatus"]),
-      importCategories:
-        overrides.importCategories ?? options.importCategories ?? true,
-      importStock: overrides.importStock ?? options.importStock ?? true,
-      stockLocationId:
-        overrides.stockLocationId ?? options.stockLocationId ?? undefined,
-      maxImages: overrides.maxImages ?? options.maxImages ?? 10,
-      skipUnchanged: overrides.skipUnchanged ?? options.skipUnchanged ?? true,
-      syncStatus: overrides.syncStatus ?? false,
-    }
-  }
-
-  /**
    * True when the plugin has the credentials it needs to call 1688.
    */
-  isConfigured(): boolean {
+  get isConfigured(): boolean {
     return Boolean(
       this.options_.appKey &&
         this.options_.appSecret &&
@@ -112,8 +87,8 @@ export default class Alibaba1688ModuleService extends MedusaService({
   /**
    * The read-only 1688 client. Throws when the plugin isn't configured yet.
    */
-  getClient(): Alibaba1688Client {
-    if (!this.isConfigured()) {
+  get client(): Alibaba1688Client {
+    if (!this.isConfigured) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
         "The 1688 plugin is not configured: set appKey, appSecret and refreshToken options"
@@ -129,8 +104,8 @@ export default class Alibaba1688ModuleService extends MedusaService({
     return this.client_
   }
 
-  getTokenManager(): Alibaba1688TokenManager {
-    if (!this.isConfigured()) {
+  get tokenManager(): Alibaba1688TokenManager {
+    if (!this.isConfigured) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
         "The 1688 plugin is not configured: set appKey, appSecret and refreshToken options"
@@ -138,7 +113,7 @@ export default class Alibaba1688ModuleService extends MedusaService({
     }
 
     this.tokenManager_ ??= new Alibaba1688TokenManager(
-      this.getClient(),
+      this.client,
       {
         appKey: this.options_.appKey!,
         appSecret: this.options_.appSecret!,
@@ -153,6 +128,6 @@ export default class Alibaba1688ModuleService extends MedusaService({
    * A valid access token, refreshing it first when needed.
    */
   async getAccessToken(): Promise<string> {
-    return await this.getTokenManager().getAccessToken()
+    return await this.tokenManager.getAccessToken()
   }
 }

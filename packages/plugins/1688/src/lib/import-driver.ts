@@ -5,6 +5,7 @@ import {
   buildCategoryChain,
   hashProductPayload,
 } from "./mappers"
+import { resolveConfig } from "./config"
 import { import1688ProductWorkflow } from "../workflows/import/workflows/import-1688-product"
 import { resolveStockLocationId } from "./stock-location"
 import type Alibaba1688ModuleService from "../modules/alibaba-1688/service"
@@ -40,8 +41,8 @@ export async function import1688Offers(
   const logger = container.resolve<Logger>(ContainerRegistrationKeys.LOGGER)
   const service = container.resolve<Alibaba1688ModuleService>("alibaba_1688")
 
-  const config = service.resolveConfig(overrides)
-  const client = service.getClient()
+  const config = resolveConfig(service.pluginOptions, overrides)
+  const client = service.client
   const accessToken = await service.getAccessToken()
 
   if (config.importStock && !config.stockLocationId) {

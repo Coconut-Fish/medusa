@@ -24,7 +24,7 @@ export default async function authorize1688({
 }: ExecArgs) {
   const logger = container.resolve<Logger>(ContainerRegistrationKeys.LOGGER)
   const service = container.resolve<Alibaba1688ModuleService>("alibaba_1688")
-  const options = service.getPluginOptions()
+  const options = service.pluginOptions
 
   if (!options.appKey || !options.appSecret) {
     throw new Error(
@@ -33,7 +33,7 @@ export default async function authorize1688({
   }
 
   // The script's purpose is to obtain the first refresh token, so it cannot
-  // go through `service.getClient()` (guarded on a configured refresh token).
+  // go through `service.client` (guarded on a configured refresh token).
   // The OAuth token APIs need only the app credentials.
   const client = new Alibaba1688Client({
     appKey: options.appKey,
