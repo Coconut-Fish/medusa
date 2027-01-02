@@ -3150,6 +3150,57 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@medusajs/1688-plugin@workspace:^, @medusajs/1688-plugin@workspace:packages/plugins/1688":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/1688-plugin@workspace:packages/plugins/1688"
+  dependencies:
+    "@medusajs/admin-sdk": "npm:2.25.9"
+    "@medusajs/cli": "npm:2.25.9"
+    "@medusajs/dashboard": "npm:2.25.9"
+    "@medusajs/framework": "npm:2.25.9"
+    "@medusajs/icons": "npm:2.25.9"
+    "@medusajs/js-sdk": "npm:2.25.9"
+    "@medusajs/types": "npm:2.25.9"
+    "@medusajs/ui": "npm:4.3.16"
+    "@medusajs/ui-preset": "npm:2.25.9"
+    "@swc/core": "npm:^1.16.20"
+    "@tanstack/react-query": "npm:5.107.1"
+    "@types/node": "npm:^22.20.5"
+    cross-env: "npm:^10.1.0"
+    typescript: "npm:@typescript/typescript6@^6.0.2"
+  peerDependencies:
+    "@medusajs/admin-sdk": 2.25.9
+    "@medusajs/cli": 2.25.9
+    "@medusajs/dashboard": 2.25.9
+    "@medusajs/framework": 2.25.9
+    "@medusajs/icons": 2.25.9
+    "@medusajs/test-utils": 2.25.9
+    "@medusajs/ui": 4.3.16
+    react: ^19.3.1
+    react-dom: ^19.3.1
+    react-router-dom: ^6.30.4 || ^7.0.0
+  peerDependenciesMeta:
+    "@medusajs/admin-sdk":
+      optional: true
+    "@medusajs/cli":
+      optional: true
+    "@medusajs/dashboard":
+      optional: true
+    "@medusajs/icons":
+      optional: true
+    "@medusajs/test-utils":
+      optional: true
+    "@medusajs/ui":
+      optional: true
+    react:
+      optional: true
+    react-dom:
+      optional: true
+    react-router-dom:
+      optional: true
+  languageName: unknown
+  linkType: soft
+
 "@medusajs/admin-bundler@npm:2.25.9, @medusajs/admin-bundler@workspace:packages/admin/admin-bundler":
   version: 0.0.0-use.local
   resolution: "@medusajs/admin-bundler@workspace:packages/admin/admin-bundler"
@@ -14659,6 +14710,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "integration-tests-http@workspace:integration-tests/http"
   dependencies:
+    "@medusajs/1688-plugin": "workspace:^"
     "@medusajs/api-key": "workspace:^"
     "@medusajs/auth": "workspace:*"
     "@medusajs/cache-inmemory": "workspace:*"

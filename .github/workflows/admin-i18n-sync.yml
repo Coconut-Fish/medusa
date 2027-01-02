@@ -14,6 +14,7 @@ env:
   SYNC_SCRIPT: packages/admin/dashboard/scripts/i18n/sync-translations.js
   TRANSLATION_DIRS: >-
     packages/admin/dashboard/src/i18n/translations
+    packages/plugins/1688/src/admin/i18n/json
     packages/plugins/draft-order/src/admin/i18n/json
     packages/plugins/loyalty/src/admin/i18n/json
 
@@ -126,7 +127,7 @@ jobs:
             Read /tmp/i18n/missing.json. It has:
             - `count`: the number of missing strings.
             - `pluralForms`: the i18next plural forms this locale uses.
-            - `missing`: an object keyed by package (`dashboard`, `draft-order`, `loyalty`). Each package holds a nested object mirroring its en.json that contains only the missing keys, with the English source text as each value. Plural keys (ending in `_zero`, `_one`, `_two`, `_few`, `_many`, `_other`) are already expanded to this locale's plural forms; forms that English doesn't have use the English `_other` text as the source.
+            - `missing`: an object keyed by package (`1688`, `dashboard`, `draft-order`, `loyalty`). Each package holds a nested object mirroring its en.json that contains only the missing keys, with the English source text as each value. Plural keys (ending in `_zero`, `_one`, `_two`, `_few`, `_many`, `_other`) are already expanded to this locale's plural forms; forms that English doesn't have use the English `_other` text as the source.
 
             The existing dashboard translations for this locale, which the plugins' strings must be consistent with, are in packages/admin/dashboard/src/i18n/translations/${{ matrix.locale }}.json. Use the Grep tool on that file to look up how related terms are already translated (e.g. "order", "product", "sales channel", "refund") and stay consistent with that terminology and tone. Do not read the whole file.
 

@@ -202,5 +202,15 @@ module.exports = defineConfig({
         organizationId: "org_test",
       },
     },
+    {
+      resolve: "@medusajs/1688-plugin",
+      options: {
+        appKey: "123456",
+        appSecret: "test-secret",
+        refreshToken: "test-refresh-token",
+        gatewayUrl: process.env.ALIBABA_1688_GATEWAY_URL || "http://1688-gateway.test",
+        stockLocationId: process.env.ALIBABA_1688_STOCK_LOCATION_ID,
+      },
+    },
   ],
 })
